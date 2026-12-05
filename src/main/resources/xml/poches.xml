@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Extrait du stock HemoTN : poches de deux centres régionaux -->
+<stock xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="poches.xsd"
+       date="2026-12-05">
+
+    <centre code="CRTS-SOU" ville="Sousse">
+        <poche numero="PS-0009">
+            <groupeSanguin>O-</groupeSanguin>
+            <volume>450</volume>
+            <datePrelevement>2026-12-01</datePrelevement>
+            <datePeremption>2027-01-12</datePeremption>
+            <statut>DISPONIBLE</statut>
+        </poche>
+        <poche numero="PS-0010">
+            <groupeSanguin>O-</groupeSanguin>
+            <volume>450</volume>
+            <datePrelevement>2026-11-26</datePrelevement>
+            <datePeremption>2027-01-07</datePeremption>
+            <statut>DISPONIBLE</statut>
+        </poche>
+        <poche numero="PS-0014">
+            <groupeSanguin>B-</groupeSanguin>
+            <volume>280</volume>
+            <datePrelevement>2026-11-24</datePrelevement>
+            <datePeremption>2027-01-05</datePeremption>
+            <statut>DISPONIBLE</statut>
+        </poche>
+    </centre>
+
+    <centre code="CRTS-SFX" ville="Sfax">
+        <poche numero="PS-0015">
+            <groupeSanguin>A+</groupeSanguin>
+            <volume>450</volume>
+            <datePrelevement>2026-12-03</datePrelevement>
+            <datePeremption>2027-01-14</datePeremption>
+            <statut>DISPONIBLE</statut>
+        </poche>
+        <poche numero="PS-0017">
+            <groupeSanguin>A+</groupeSanguin>
+            <volume>400</volume>
+            <datePrelevement>2026-10-16</datePrelevement>
+            <datePeremption>2026-11-27</datePeremption>
+            <statut>DISPONIBLE</statut>
+        </poche>
+        <poche numero="PS-0018">
+            <groupeSanguin>O+</groupeSanguin>
+            <volume>450</volume>
+            <datePrelevement>2026-11-29</datePrelevement>
+            <datePeremption>2027-01-10</datePeremption>
+            <statut>DISPONIBLE</statut>
+        </poche>
+    </centre>
+</stock>

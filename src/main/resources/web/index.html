@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HemoTN Lite — Gestion des poches de sang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+    <div>
+        <h1>HemoTN Lite</h1>
+        <p>Gestion des poches de sang des centres de transfusion</p>
+    </div>
+    <label class="choix-centre">Centre affiché
+        <select id="centre"></select>
+    </label>
+</header>
+
+<main>
+    <!-- Règle 3 : stock utilisable par groupe sanguin -->
+    <section class="carte">
+        <h2 id="titre-stock">Stock utilisable</h2>
+        <p class="aide">Poches disponibles et non expirées. Alerte en dessous de <span id="seuil">3</span> poches.</p>
+        <div id="stock" class="stock"></div>
+    </section>
+
+    <div class="colonnes">
+        <!-- Formulaire de création / modification -->
+        <section class="carte">
+            <h2 id="titre-form">Nouvelle poche</h2>
+            <p class="aide">La date de péremption est calculée par le serveur : prélèvement + 42 jours.</p>
+            <p id="message" class="message" hidden></p>
+
+            <form id="form">
+                <label>Numéro
+                    <input id="numero" placeholder="PS-0021" pattern="PS-\d{4}" title="Format : PS-0000" required>
+                </label>
+                <label>Groupe sanguin
+                    <select id="groupe" required></select>
+                </label>
+                <label>Volume (ml)
+                    <input id="volume" type="number" min="250" max="500" required>
+                </label>
+                <label>Date de prélèvement
+                    <input id="date" type="date" required>
+                </label>
+                <label>Centre
+                    <select id="form-centre" required></select>
+                </label>
+                <label id="champ-statut" hidden>Statut
+                    <select id="statut">
+                        <option value="DISPONIBLE">Disponible</option>
+                        <option value="UTILISEE">Utilisée</option>
+                    </select>
+                </label>
+                <div class="boutons">
+                    <button type="submit" id="btn-enregistrer">Créer la poche</button>
+                    <button type="button" id="btn-annuler" class="secondaire" hidden>Annuler</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Liste des poches du centre -->
+        <section class="carte">
+            <h2>Poches du centre</h2>
+            <p class="aide">Triées de la péremption la plus proche à la plus lointaine.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Numéro</th>
+                        <th>Groupe</th>
+                        <th>Volume</th>
+                        <th>Prélèvement</th>
+                        <th>Péremption</th>
+                        <th>État</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody id="poches"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

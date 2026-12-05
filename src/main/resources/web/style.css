@@ -1,0 +1,164 @@
+
+/* HemoTN Lite : style sobre, rouge réservé aux alertes et aux actions sensibles */
+:root {
+    --encre: #1c2230;
+    --gris: #5f6b7a;
+    --ligne: #e3e6eb;
+    --fond: #f4f5f7;
+    --carte: #ffffff;
+    --sang: #b0202f;
+    --sang-clair: #fbeaec;
+    --vert: #2f7a55;
+    --vert-clair: #e7f3ec;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--encre);
+    background: var(--fond);
+}
+
+/* ----- En-tête ----- */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px 32px;
+    background: var(--carte);
+    border-bottom: 4px solid var(--sang);
+}
+.entete h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+.entete p { margin: 2px 0 0; color: var(--gris); }
+.choix-centre select { min-width: 260px; }
+
+/* ----- Mise en page ----- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px 48px;
+    display: grid;
+    gap: 24px;
+}
+.colonnes {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.carte {
+    background: var(--carte);
+    border: 1px solid var(--ligne);
+    border-radius: 10px;
+    padding: 20px 22px;
+}
+h2 { margin: 0 0 2px; font-size: 18px; }
+.aide { margin: 0 0 16px; color: var(--gris); font-size: 13px; }
+
+/* ----- Stock par groupe (règle 3) ----- */
+.stock {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+}
+.groupe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    border: 1px solid var(--ligne);
+    border-radius: 8px;
+}
+.groupe .nom { font-weight: 700; }
+.groupe .nombre { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.groupe .etat { font-size: 12px; }
+.groupe.alerte { background: var(--sang-clair); border-color: #f0c4c9; color: var(--sang); }
+.groupe.ok { background: var(--vert-clair); border-color: #cbe5d6; color: var(--vert); }
+
+/* ----- Formulaire ----- */
+form { display: grid; gap: 12px; }
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+input, select {
+    font: inherit;
+    font-weight: 400;
+    padding: 8px 10px;
+    color: var(--encre);
+    background: #fff;
+    border: 1px solid #cdd2d9;
+    border-radius: 6px;
+}
+input:focus, select:focus, button:focus-visible {
+    outline: 2px solid var(--sang);
+    outline-offset: 1px;
+}
+.boutons { display: flex; gap: 8px; margin-top: 4px; }
+button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 9px 16px;
+    color: #fff;
+    background: var(--encre);
+    border: 1px solid var(--encre);
+    border-radius: 6px;
+}
+button.secondaire { color: var(--encre); background: #fff; border-color: #cdd2d9; }
+button.lien {
+    padding: 2px 6px;
+    color: var(--encre);
+    background: none;
+    border: none;
+    text-decoration: underline;
+}
+button.lien.danger { color: var(--sang); }
+
+/* ----- Messages ----- */
+.message { margin: 0 0 14px; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+.message.succes { background: var(--vert-clair); color: var(--vert); }
+.message.erreur { background: var(--sang-clair); color: var(--sang); }
+
+/* ----- Tableau ----- */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gris);
+    padding: 8px;
+    border-bottom: 1px solid var(--ligne);
+}
+td { padding: 10px 8px; border-bottom: 1px solid var(--ligne); }
+tr:last-child td { border-bottom: none; }
+.actions { text-align: right; white-space: nowrap; }
+.vide { text-align: center; color: var(--gris); padding: 24px; }
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.tag.disponible { background: var(--vert-clair); color: var(--vert); }
+.tag.expiree { background: var(--sang-clair); color: var(--sang); }
+.tag.utilisee { background: #eceef1; color: var(--gris); }
+
+/* ----- Petits écrans ----- */
+@media (max-width: 900px) {
+    .colonnes { grid-template-columns: 1fr; }
+    .stock { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .entete, main { padding-left: 16px; padding-right: 16px; }
+}

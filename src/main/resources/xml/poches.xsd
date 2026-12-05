@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Règles de structure et de valeurs pour poches.xml -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- ===== Types simples : règles sur les valeurs ===== -->
+
+    <!-- Les 8 groupes sanguins autorisés -->
+    <xs:simpleType name="GroupeSanguinType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="A+"/>
+            <xs:enumeration value="A-"/>
+            <xs:enumeration value="B+"/>
+            <xs:enumeration value="B-"/>
+            <xs:enumeration value="AB+"/>
+            <xs:enumeration value="AB-"/>
+            <xs:enumeration value="O+"/>
+            <xs:enumeration value="O-"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Numéro de poche : PS- suivi de 4 chiffres -->
+    <xs:simpleType name="NumeroType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="PS-\d{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Volume d'une poche : entre 250 et 500 ml -->
+    <xs:simpleType name="VolumeType">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="250"/>
+            <xs:maxInclusive value="500"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="StatutType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DISPONIBLE"/>
+            <xs:enumeration value="UTILISEE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===== Types complexes : structure des éléments ===== -->
+
+    <xs:complexType name="PocheType">
+        <xs:sequence>
+            <xs:element name="groupeSanguin"   type="GroupeSanguinType"/>
+            <xs:element name="volume"          type="VolumeType"/>
+            <xs:element name="datePrelevement" type="xs:date"/>
+            <xs:element name="datePeremption"  type="xs:date"/>
+            <xs:element name="statut"          type="StatutType"/>
+        </xs:sequence>
+        <xs:attribute name="numero" type="NumeroType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="CentreType">
+        <xs:sequence>
+            <xs:element name="poche" type="PocheType" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="code"  type="xs:string" use="required"/>
+        <xs:attribute name="ville" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- ===== Élément racine ===== -->
+
+    <xs:element name="stock">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="centre" type="CentreType" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="date" type="xs:date" use="required"/>
+        </xs:complexType>
+        <!-- Un numéro de poche ne peut apparaître qu'une fois -->
+        <xs:unique name="numeroPocheUnique">
+            <xs:selector xpath="centre/poche"/>
+            <xs:field xpath="@numero"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>
